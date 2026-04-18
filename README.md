@@ -1,95 +1,123 @@
-# X-Batch Media Downloader 🐦📥
+<div align="center">
 
-Bem-vindo ao **X-Batch Media Downloader**! Uma ferramenta de desktop poderosa e com interface premium projetada para **buscar, selecionar e baixar arquivos de mídia em lote** (vídeos, imagens e GIFs) de múltiplos perfis do X (antigo Twitter) ou de tweets individuais.
+# 🐦 X-Batch Media Downloader
 
-Perfeito para arquivistas, criadores de conteúdo e pesquisadores que precisam de uma forma robusta de coletar mídia em alta resolução com organização e histórico persistente.
+**O canivete suíço definitivo para backup e extração em massa de mídias do X (Twitter).**
 
----
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg?style=flat-square&logo=python)](#)
+[![OS: Windows](https://img.shields.io/badge/os-windows-success.svg?style=flat-square&logo=windows)](#)
+[![Dependencies](https://img.shields.io/badge/dependencies-up%20to%20date-brightgreen.svg?style=flat-square)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg?style=flat-square)](#)
 
-## ✨ Funcionalidades Principais (Features)
+[Sobre](#-sobre) •
+[Funcionalidades](#-funcionalidades) •
+[Instalação](#-instalação) •
+[Guia de Cookies](#-guia-dos-cookies-importante)
 
-1. **🚀 Busca em Múltiplos Perfis**: Faça a varredura da aba "Mídia" de qualquer perfil ou insira o link de um tweet individual.
-2. **🎯 Busca Múltipla Rápida**: Busque todas as mídias de todos os seus "Perfis Favoritos" com um único clique.
-3. **🔎 Filtro e Ordenação Avançados**: Filtre os resultados por texto, likes mínimos, views, duração e ordene por popularidade ou data.
-4. **📥 Download em Lote (Batch)**: Baixe dezenas de vídeos simultaneamente com gerenciamento inteligente de threads via `yt-dlp`.
-5. **🖼️ Suporte a Imagens**: Ative a opção para encontrar e baixar não apenas vídeos, mas também fotos da galeria.
-6. **📜 Histórico Persistente**: Veja tudo o que já foi baixado, identifique os com sucesso/erro, busque no histórico e exporte para `.CSV`.
-7. **🏷️ Sistema de Tags**: Adicione tags personalizadas (ex: *vlog*, *engraçado*, *referência*) aos seus downloads para organizar sua biblioteca.
-8. **⭐ Favoritos**: Salve seus criadores favoritos para acesso instantâneo no menu superior.
-9. **⏰ Agendamento Automático (Auto-verificação)**: Configure a ferramenta para buscar novas mídias do perfil automaticamente a cada X minutos.
-10. **▶️ Player Embutido**: Assista aos vídeos salvos dentro do próprio app usando uma interface elegante (usa `python-vlc`).
-11. **🌐 API REST Local**: Otimize suas automações ativando a API local (ex: dispare downloads remotamente via `localhost:5199`).
-12. **📋 Renomeação Automática**: Renomeie os arquivos baseando-se no texto original do tweet para preservar o contexto da mídia.
-13. **🔔 Notificações Nativas**: Receba "Toast Notifications" do Windows ao finalizar downloads longos.
-14. **📊 Dashboard de Estatísticas**: Monitore quem você mais baixa e qual volume de dados já salvou.
-15. **📤 Exportação de URLs**: Exporte os links resultantes da sua busca ou histórico para arquivos `.TXT` ou `.CSV`.
-16. **🧩 Sistema de Plugins**: Arquitetura pronta para plugar novas redes sociais no futuro.
+*Uma interface premium construída em Python (CustomTkinter) com o poder do `gallery-dl` e `yt-dlp` nos bastidores.*
+
+</div>
 
 ---
 
-## 🛠️ Instalação Passo a Passo
+## 💡 Sobre
 
-### Pré-requisitos
-- Sistema Operacional **Windows 10 ou 11**.
-- **Python 3.10+** instalado (marque a opção _"Add Python to PATH"_ ao instalar).
-- **VLC Media Player** instalado no sistema (necessário para o player de vídeo embutido funcionar).
+Você pesquisa, faz curadoria ou precisa arquivar muito conteúdo do X de forma local?
 
-### Passo 1: Clonar o Repositório
-Baixe este repositório para o seu computador:
+Copiar e colar links um por um em sites lotados de anúncios já não dá mais. O **X-Batch Media Downloader** surgiu para matar esse problema: uma interface nativa, limpa (dark mode permanente) e extremamente rápida. Você insere o perfil, ele lista todas as mídias, você filtra o que quer, adiciona tags para se organizar, e baixa tudo em paralelo.
+
+<br>
+
+## ⚡ Funcionalidades
+
+Deixamos as complexidades dos scripts de linha de comando pra trás. Olha o que você tem na mão:
+
+| Recurso | Detalhe |
+| :--- | :--- |
+| **🚀 Downloads em Lote** | Engine multi-threading integrado. Baixe 10 vídeos ao mesmo tempo sem travar a interface. |
+| **🎯 Filtros Cirúrgicos** | Achou um perfil com 5 mil mídias? Filtre apenas vídeos que tenham **> 50k views** ou **> 1 minuto** de duração. |
+| **⭐ Multi-Favoritos** | Salve perfis e realize varreduras em todos os seus favoritos ao mesmo tempo com 1 clique. |
+| **🏷️ Biblioteca Local** | Esqueça pastas desorganizadas. O app mantém um histórico persistente com sistema de Tags personalizadas. |
+| **▶️ Player Embutido** | Sem precisar abrir o arquivo, assista aos vídeos baixados direto no app (via VLC). |
+
+<details>
+<summary><b>👀 Veja o resto da lista de recursos técnicos (Clique para expandir)</b></summary>
+
+- Extração e renomeação inteligente (os arquivos pegam o contexto do tweet original)
+- Dashboard com estatísticas de uso (quem você mais consome, total de gigabytes, etc)
+- Agendamento para verificação e scrap em background
+- Exportação de grids e tabelas para `.csv` ou `.txt`
+- Desacoplado: Sistema de Plugins pronto, e até uma própria **API Local (Flask)** rodando na porta `5199` para você plugar seus bots externos.
+</details>
+
+<br>
+
+## 🛠 Instalação
+
+Como toda boa aplicação Python local, o setup é super rápido. <br>
+*(Certifique-se de que o Python 3.10+ está no seu Path do Windows).*
+
+**1. Clone e entre na pasta**
 ```bash
-git clone https://github.com/SEU_USUARIO/X-Batch-Media-Downloader.git
+git clone https://github.com/SEU_USER/X-Batch-Media-Downloader.git
 cd X-Batch-Media-Downloader
 ```
-*(Se preferir, extraia o arquivo ZIP do projeto em uma pasta).*
 
-### Passo 2: Instalar Dependências
-Abra o terminal (CMD/PowerShell) dentro da pasta do projeto e instale as bibliotecas necessárias:
+**2. Instale as dependências**
 ```bash
+# Recomendado rodar dentro de uma venv, mas fique à vontade
 pip install -r requirements.txt
 ```
 
-### Passo 3: Executar a Aplicação
-Após instalar tudo, basta iniciar o programa com:
+**3. Tá pronto! Só rodar:**
 ```bash
 python main.py
 ```
+> **Nota do Player VLC:** Se quiser que o mini-player integrado funcione redondo, instale o [VLC Media Player normal do Windows](https://www.videolan.org/). Se não tiver ele instalado, o app é inteligente e usa o player nativo padrão do seu PC como "fallback". 
+
+<br>
 
 ---
 
-## 🍪 Guia Essencial: Como Exportar e Usar "Cookies"
+<div align="center">
+  <h2>🍪 Guia dos Cookies (IMPORTANTE!)</h2>
+  <img src="https://img.shields.io/badge/-Leitura_Obrigat%C3%B3ria-red?style=for-the-badge" height="25">
+</div>
 
-O Twitter/X bloqueia ferramentas automáticas de visualizar perfis para quem não está logado. Por causa disso, o **X-Batch Media Downloader** precisa dos seus "cookies de sessão" para atuar como se fosse você navegando.
+Hoje o X bloqueia bots e ferramentas que tentam listar perfis sem estarem "logados". Se você não colocar a chave de autenticação (os famosos *cookies de sessão*), a ferramenta não vai achar nada além de erros.
 
-**Siga este tutorial de 1 minuto para baixar seus cookies com segurança:**
+**Fique tranquilo, o app NÃO rouba sua senha. É apenas uma exportação de visão de navegação e dura enqunato você não deslogar no browser.**
 
-1. Abra o navegador base Chromium de sua preferência (Google Chrome, Edge, Brave, Opera, etc).
-2. Acesse a loja de extensões e instale a **"Get cookies.txt LOCALLY"**:
-   👉 [Link para o Chrome Web Store](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/ccpabecjkckheajnbhlgmmjdkcdgbnbn)
-3. Após instalar a extensão, **entre no site X.com e faça o seu login normal**.
-4. Estando logado e visualizando sua timeline no X, clique no ícone da extensão "Get cookies.txt LOCALLY" lá no topo do seu navegador (ícone de um biscoito com uma seta).
-5. Clique no botão **"Export"** ou **"Download"** (Formato Netscape).
-6. Ele fará o download de um arquivo chamado `x.com_cookies.txt` (ou nome parecido).
+### Como pegar e usar em 3 passos:
 
-### Ativando os Cookies no App
-1. Abra o **X-Batch Media Downloader**.
-2. Na barra superior direita, clique no botão redondo com ícone de Biscoito **(🍪)**.
-3. Selecione o arquivo `.txt` que você acabou de baixar pelo navegador.
-4. O aviso verde aparecerá na interface **✅ [Nome do Arquivo]**.
-5. **Pronto!** Agora você pode buscar perfis inteiros ou links restritos normalmente. A ferramenta está autenticada.
+1. **Baixe a extensão exportadora:**
+   No seu navegador (Chrome/Edge/Brave), pesquise na loja oficial e instale a extensão **[Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/ccpabecjkckheajnbhlgmmjdkcdgbnbn)**.
+   
+2. **Exporte do site oficial:**
+   Abra uma nova aba, acesse **[X.com](https://x.com)** e faça seu login normal. Com a sua timeline aparecendo, clique no botão dessa extensão lá em cima (um biscoitinho) e depois em **Export** (ou Download). Ele vai baixar um arquivo de texto tipo `x.com_cookies.txt`.
 
----
-
-## 💻 Manual Básico de Uso
-
-- **Aba "🔍 Buscar":** Insira o link de um perfil (ex: `https://x.com/mkbhd`) e clique em Buscar. Assista os cards sendo carregados e use as opções à direita do topo para filtrar vídeos que têm menos de XYZ likes.
-- **Botões do Card:** Embaixo das informações existe o botão ▶️ para assistir o que já foi baixado, e o botão 🏷️ para escolher as tags que classificam o download.
-- **Aba "📜 Histórico":** Veja os downloads bem e mal-sucedidos. Botões à direita permitem buscar o vídeo de novo no twitter e adicionar tags sem estar baixando.
-- **Aba "📊 Painel":** Lá você define e liga/desliga o motor de Auto-agendamento e gerencia os seus Favoritos, além de ver gráficos dos autores mais consumidos.
-- **Botão "⬇ Baixar Selecionados":** Desce os arquivos e tenta usar até X conexões assíncronas em paralelo para maximizar velocidade (Ajuste o slider na ToolBar inferior para o número de downloads paralelos entre 1 e 10).
+3. **Pluge no App!** 🔥
+   - Abra o **X-Batch Media Downloader**.
+   - No topo direito da tela, procure o botão redondo com o emoji de **🍪**.
+   - Clique e selecione aquele arquivo de texto salvo.
+   - Vai ficar um aviso verde maravilhoso lá em cima dizendo `✅ x.com_cookies.txt`.
+   
+*(Acabou. Agora a API tem os mesmos superpoderes de leitura pública que a sua conta do Twitter tem).*
 
 ---
 
-## ⚠️ Isenção de Responsabilidade (Disclaimer)
-Esta ferramenta deve ser usada para fins **pessoais, arquivamento local e educação**. Por favor, respeite os termos de serviço das plataformas suportadas e os direitos autorais da mídia extraída. A ferramenta não burla contas fechadas às quais você já não tenha aprovação para seguir.
+## 🤝 Quer Contribuir?
 
-*Desenvolvido em Python Moderno com CustomTkinter. Motor baseado em `gallery-dl` e `yt-dlp`.*
+O projeto base roda usando [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) e o ecossistema brutal do `yt-dlp` e `gallery-dl`. 
+Qualquer _Pull Request_ adicionando novos plugins de redes, arrumando views ou metadados da exportação é extremamente bem vindo.
+
+1. Faça o Fork
+2. Crie uma Branch para a feature (`git checkout -b feature/minha-feature`)
+3. Commit! (`git commit -m 'feat: adicionei suporte a plataforma tal'`)
+4. Push (`git push origin feature/minha-feature`)
+5. Abra um PR!
+
+---
+<div align="center">
+  <i>Construído com automação e insônia ❤️ </i>
+</div>

@@ -2,128 +2,130 @@
 
 # 🐦 X-Batch Media Downloader
 
-**O canivete suíço definitivo para backup e extração em massa de mídias do X (Twitter).**
+**The ultimate Swiss Army knife for mass backing up and extracting X (Twitter) media.**
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg?style=flat-square&logo=python)](#)
 [![OS: Windows](https://img.shields.io/badge/os-windows-success.svg?style=flat-square&logo=windows)](#)
 [![Dependencies](https://img.shields.io/badge/dependencies-up%20to%20date-brightgreen.svg?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg?style=flat-square)](#)
 
-[Sobre](#-sobre) •
-[Funcionalidades](#-funcionalidades) •
-[Instalação](#-instalação) •
-[Guia de Cookies](#-guia-dos-cookies-importante)
+*Languages: 🇺🇸 English \| [🇧🇷 Português](README.pt-br.md)*
 
-*Uma interface premium construída em Python (CustomTkinter) com o poder do `gallery-dl` e `yt-dlp` nos bastidores.*
+[About](#-about) •
+[Features](#-features) •
+[Installation](#-installation) •
+[Cookies Guide](#-cookies-guide-important)
+
+*A premium interface built in Python (CustomTkinter) powered by `gallery-dl` and `yt-dlp` under the hood.*
 
 </div>
 
 ---
 
-> ### 📦 Só quer usar? Não precisa instalar nada.
-> Baixe o `.exe` pronto na aba **[Releases](../../releases/latest)** → `X-Batch-Media-Downloader.exe` (~31 MB).<br>
-> Abra, cole a URL do perfil, e manda bala. Zero dependências, zero Python, zero terminal.
+> ### 📦 Just want to use it? No installation needed.
+> Grab the ready-to-use `.exe` from the **[Releases](../../releases/latest)** tab → `X-Batch-Media-Downloader.exe` (~31 MB).<br>
+> Run it, paste a profile URL, and you're good to go. Zero dependencies, zero Python, zero terminal required.
 
 ---
 
-## 💡 Sobre
+## 💡 About
 
-Você pesquisa, faz curadoria ou precisa arquivar muito conteúdo do X de forma local?
+Do you search, curate, or need to archive a lot of X content locally?
 
-Copiar e colar links um por um em sites lotados de anúncios já não dá mais. O **X-Batch Media Downloader** surgiu para matar esse problema: uma interface nativa, limpa (dark mode permanente) e extremamente rápida. Você insere o perfil, ele lista todas as mídias, você filtra o que quer, adiciona tags para se organizar, e baixa tudo em paralelo.
+Copying and pasting links one by one on ad-heavy websites just doesn't cut it anymore. **X-Batch Media Downloader** was born to kill this problem: a native, clean (permanent dark mode), and extremely fast interface. Paste the profile link, watch it list all the media, filter exactly what you want, add organizing tags, and download everything in parallel.
 
 <br>
 
-## ⚡ Funcionalidades
+## ⚡ Features
 
-Deixamos as complexidades dos scripts de linha de comando pra trás. Olha o que você tem na mão:
+We've left the complexities of command-line scripts behind. Here is what you get out of the box:
 
-| Recurso | Detalhe |
+| Feature | Detail |
 | :--- | :--- |
-| **🚀 Downloads em Lote** | Engine multi-threading integrado. Baixe 10 vídeos ao mesmo tempo sem travar a interface. |
-| **🎯 Filtros Cirúrgicos** | Achou um perfil com 5 mil mídias? Filtre apenas vídeos que tenham **> 50k views** ou **> 1 minuto** de duração. |
-| **⭐ Multi-Favoritos** | Salve perfis e realize varreduras em todos os seus favoritos ao mesmo tempo com 1 clique. |
-| **🏷️ Biblioteca Local** | Esqueça pastas desorganizadas. O app mantém um histórico persistente com sistema de Tags personalizadas. |
-| **▶️ Player Embutido** | Sem precisar abrir o arquivo, assista aos vídeos baixados direto no app (via VLC). |
+| **🚀 Batch Downloads** | Built-in multi-threading engine. Download 10 videos simultaneously without freezing the UI. |
+| **🎯 Surgical Filters** | Found a profile with 5k media files? Filter only videos with **> 50k views** or **> 1 minute** duration. |
+| **⭐ Multi-Favorites** | Save profiles and scan all your favorites at the same time with a single click. |
+| **🏷️ Local Library** | Forget messy folders. The app keeps a persistent history with a custom Tagging system. |
+| **▶️ Embedded Player** | Watch your downloaded videos directly within the app without switching to a file explorer (powered by VLC). |
 
 <details>
-<summary><b>👀 Veja o resto da lista de recursos técnicos (Clique para expandir)</b></summary>
+<summary><b>👀 See the rest of the technical features (Click to expand)</b></summary>
 
-- Extração e renomeação inteligente (os arquivos pegam o contexto do tweet original)
-- Dashboard com estatísticas de uso (quem você mais consome, total de gigabytes, etc)
-- Agendamento para verificação e scrap em background
-- Exportação de grids e tabelas para `.csv` ou `.txt`
-- Desacoplado: Sistema de Plugins pronto, e até uma própria **API Local (Flask)** rodando na porta `5199` para você plugar seus bots externos.
+- Smart extraction and renaming (files inherit the original tweet's context and title)
+- Dashboard counting your usage statistics (top consumed creators, total gigabytes, etc.)
+- Background scheduling for auto-checking and scraping new media
+- Export grids and tables to `.csv` or `.txt` lists
+- Decoupled: Extensible Plugin system, and even its own **Local REST API (Flask)** running on port `5199` to plug into your external bots.
 </details>
 
 <br>
 
-## 🛠 Instalação
+## 🛠 Installation
 
-Como toda boa aplicação Python local, o setup é super rápido. <br>
-*(Certifique-se de que o Python 3.10+ está no seu Path do Windows).*
+As with any good local Python application, the setup is super fast. <br>
+*(Ensure Python 3.10+ is installed and added to your Windows PATH).*
 
-**1. Clone e entre na pasta**
+**1. Clone and enter the directory**
 ```bash
-git clone https://github.com/SEU_USER/X-Batch-Media-Downloader.git
+git clone https://github.com/YOUR_USER/X-Batch-Media-Downloader.git
 cd X-Batch-Media-Downloader
 ```
 
-**2. Instale as dependências**
+**2. Install the dependencies**
 ```bash
-# Recomendado rodar dentro de uma venv, mas fique à vontade
+# It is recommended to run this inside a venv, but feel free
 pip install -r requirements.txt
 ```
 
-**3. Tá pronto! Só rodar:**
+**3. You're ready! Just run:**
 ```bash
 python main.py
 ```
-> **Nota do Player VLC:** Se quiser que o mini-player integrado funcione redondo, instale o [VLC Media Player normal do Windows](https://www.videolan.org/). Se não tiver ele instalado, o app é inteligente e usa o player nativo padrão do seu PC como "fallback". 
+> **VLC Player Note:** If you want the seamless integrated mini-player to work, install the standard [VLC Media Player for Windows](https://www.videolan.org/). If you don't have it installed, the app handles it smartly and falls back to opening your PC's default native media player.
 
 <br>
 
 ---
 
 <div align="center">
-  <h2>🍪 Guia dos Cookies (IMPORTANTE!)</h2>
-  <img src="https://img.shields.io/badge/-Leitura_Obrigat%C3%B3ria-red?style=for-the-badge" height="25">
+  <h2>🍪 Cookies Guide (IMPORTANT!)</h2>
+  <img src="https://img.shields.io/badge/-Mandatory_Reading-red?style=for-the-badge" height="25">
 </div>
 
-Hoje o X bloqueia bots e ferramentas que tentam listar perfis sem estarem "logados". Se você não colocar a chave de autenticação (os famosos *cookies de sessão*), a ferramenta não vai achar nada além de erros.
+Today, X aggressively blocks bots and tools attempting to list profiles without being "logged in". If you don't provide an authentication key (the famously known *session cookies*), the tool won't find anything except errors.
 
-**Fique tranquilo, o app NÃO rouba sua senha. É apenas uma exportação de visão de navegação e dura enqunato você não deslogar no browser.**
+**Rest assured, the app DOES NOT steal your password. It’s simply a read-only snapshot of your browsing session and only lasts until you log out of your browser.**
 
-### Como pegar e usar em 3 passos:
+### How to get and use them in 3 steps:
 
-1. **Baixe a extensão exportadora:**
-   No seu navegador (Chrome/Edge/Brave), pesquise na loja oficial e instale a extensão **[Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/ccpabecjkckheajnbhlgmmjdkcdgbnbn)**.
+1. **Download the exporter extension:**
+   In your browser (Chrome/Edge/Brave), search the official web store and install the **[Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/ccpabecjkckheajnbhlgmmjdkcdgbnbn)** extension.
    
-2. **Exporte do site oficial:**
-   Abra uma nova aba, acesse **[X.com](https://x.com)** e faça seu login normal. Com a sua timeline aparecendo, clique no botão dessa extensão lá em cima (um biscoitinho) e depois em **Export** (ou Download). Ele vai baixar um arquivo de texto tipo `x.com_cookies.txt`.
+2. **Export from the official site:**
+   Open a new tab, navigate to **[X.com](https://x.com)** and log in normally. While viewing your timeline, click this extension's icon at the top of your browser (it looks like a cookie) and then hit **Export** (or Download). This will download a text file named something like `x.com_cookies.txt`.
 
-3. **Pluge no App!** 🔥
-   - Abra o **X-Batch Media Downloader**.
-   - No topo direito da tela, procure o botão redondo com o emoji de **🍪**.
-   - Clique e selecione aquele arquivo de texto salvo.
-   - Vai ficar um aviso verde maravilhoso lá em cima dizendo `✅ x.com_cookies.txt`.
+3. **Plug it into the App!** 🔥
+   - Open **X-Batch Media Downloader**.
+   - In the top right corner of the screen, look for the round button with the **🍪** emoji.
+   - Click it and select the text file you just saved.
+   - A beautiful green notification will appear at the top saying `✅ x.com_cookies.txt`.
    
-*(Acabou. Agora a API tem os mesmos superpoderes de leitura pública que a sua conta do Twitter tem).*
+*(That's it. Now the API has the exact same public reading superpowers as your Twitter account).*
 
 ---
 
-## 🤝 Quer Contribuir?
+## 🤝 Want to Contribute?
 
-O projeto base roda usando [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) e o ecossistema brutal do `yt-dlp` e `gallery-dl`. 
-Qualquer _Pull Request_ adicionando novos plugins de redes, arrumando views ou metadados da exportação é extremamente bem vindo.
+The base project runs on [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) and heavily relies on the brutal ecosystem generated by `yt-dlp` and `gallery-dl`. 
+Any _Pull Request_ adding new network plugins, fixing views, or enhancing metadata extraction is extremely welcome.
 
-1. Faça o Fork
-2. Crie uma Branch para a feature (`git checkout -b feature/minha-feature`)
-3. Commit! (`git commit -m 'feat: adicionei suporte a plataforma tal'`)
-4. Push (`git push origin feature/minha-feature`)
-5. Abra um PR!
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: added support for a new platform'`)
+4. Push to the Branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request!
 
 ---
 <div align="center">
-  <i>Construído com automação e insônia ❤️ </i>
+  <i>Built with automation and insomnia ❤️ </i>
 </div>

@@ -20,6 +20,12 @@
 
 ---
 
+> ### 📦 Só quer usar? Não precisa instalar nada.
+> Baixe o `.exe` pronto na aba **[Releases](../../releases/latest)** → `X-Batch-Media-Downloader.exe` (~31 MB).<br>
+> Abra, cole a URL do perfil, e manda bala. Zero dependências, zero Python, zero terminal.
+
+---
+
 ## 💡 Sobre
 
 Você pesquisa, faz curadoria ou precisa arquivar muito conteúdo do X de forma local?
